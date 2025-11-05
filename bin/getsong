@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Adapted from https://codeberg.org/EvanHahn/dotfiles/src/commit/843b9ee13d949d346a4a73ccee2a99351aed285b/home/bin/bin/getsong
+# by https://evanhahn.com/scripts-i-wrote-that-i-use-all-the-time/
+set -e
+set -u
+set -o pipefail
+
+exec yt-dlp -f bestaudio -x --audio-format mp3 -o '%(title)s.%(ext)s' "$@"
